@@ -1,3 +1,4 @@
+// version estable - rama produccion
 pipeline {
     agent any
 
