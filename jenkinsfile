@@ -1,0 +1,49 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Inicio') {
+            steps {
+                echo 'Iniciando pipeline de ventas diarias Tambo...'
+            }
+        }
+
+        stage('Extraccion de Datos') {
+            steps {
+                echo 'Extrayendo datos de ventas del dia...'
+                echo 'Fuente: base de datos de sucursales Tambo a nivel nacional'
+            }
+        }
+
+        stage('Validacion de Datos') {
+            steps {
+                echo 'Validando estructura y calidad de datos...'
+                echo 'Verificando: nulos, duplicados, rangos de precios'
+            }
+        }
+
+        stage('Transformacion') {
+            steps {
+                echo 'Calculando totales por sucursal...'
+                echo 'Aplicando reglas de negocio...'
+            }
+        }
+
+        stage('Reporte') {
+            steps {
+                echo 'Generando reporte diario de ventas...'
+                echo 'Pipeline finalizado exitosamente.'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completado sin errores.'
+        }
+        failure {
+            echo 'El pipeline encontro un error. Revisar logs.'
+        }
+    }
+}
